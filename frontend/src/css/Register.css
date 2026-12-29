@@ -1,0 +1,542 @@
+/* ==========================================================================
+   Register Page — 3-Stage Flow (Form, 6-Digit OTP, Account Created)
+   Full Responsiveness: Desktop, Tablet, Android & iOS Mobile
+   Complements LoginPage.css shared card, input, and button tokens
+   ========================================================================== */
+
+.reg-card,
+.reg-success-card {
+  width: 100%;
+  max-width: 500px;
+}
+
+.reg-card *,
+.reg-card *::before,
+.reg-card *::after,
+.reg-success-card *,
+.reg-success-card *::before,
+.reg-success-card *::after {
+  box-sizing: border-box;
+}
+
+/* Touch Ergonomics & Long Email Wrapping on Android / iOS */
+.reg-method-tab,
+.terms-checkbox,
+.terms-link,
+.otp-box,
+.otp-resend-btn,
+.reg-back-step-btn,
+.reg-home-btn {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.login-card .login-card-subtitle,
+.login-card .login-card-subtitle strong {
+  overflow-wrap: anywhere;
+}
+
+.login-card .login-card-subtitle strong {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.reg-method-tab:focus-visible,
+.terms-checkbox input[type="checkbox"]:focus-visible,
+.terms-link:focus-visible,
+.otp-resend-btn:focus-visible,
+.reg-back-step-btn:focus-visible {
+  outline: 2px solid var(--accent, #2563eb);
+  outline-offset: 2px;
+}
+
+/* Verification Method Switcher */
+.reg-method-tabs {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  padding: 4px;
+  border-radius: 14px;
+  background-color: #f1f5f9;
+  border: 1px solid var(--border, #e2e8f0);
+  margin-bottom: 18px;
+}
+
+.reg-method-tab {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background-color: transparent;
+  color: var(--text, #475569);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.12s ease;
+}
+
+.reg-method-tab svg {
+  flex-shrink: 0;
+}
+
+.reg-method-tab:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.reg-method-tab[aria-pressed="true"] {
+  background-color: var(--surface, #ffffff);
+  border-color: #bbf7d0;
+  color: var(--brand, #0c831f);
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.reg-method-tab:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Password Strength Indicator */
+.strength-meter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-top: -8px;
+}
+
+.strength-bars {
+  flex: 1 1 130px;
+  min-width: 110px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.strength-bar {
+  height: 5px;
+  border-radius: 999px;
+  background-color: #e2e8f0;
+  transition: background-color 0.15s ease;
+}
+
+.strength-bar.is-weak {
+  background-color: #ef4444;
+}
+
+.strength-bar.is-medium {
+  background-color: #f59e0b;
+}
+
+.strength-bar.is-strong {
+  background-color: #16a34a;
+}
+
+.strength-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.strength-label.is-weak {
+  color: #dc2626;
+}
+
+.strength-label.is-medium {
+  color: #d97706;
+}
+
+.strength-label.is-strong {
+  color: #16a34a;
+}
+
+/* Terms & Conditions Checkbox */
+.terms-checkbox {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding-block: 4px;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text, #475569);
+  cursor: pointer;
+}
+
+.terms-checkbox input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--brand, #0c831f);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.terms-link {
+  color: var(--brand, #0c831f);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+/* Stage 2: 6-Digit OTP Verification */
+.reg-dev-hint {
+  margin: -10px 0 14px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #15803d;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.otp-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin: 4px 0 6px;
+}
+
+.otp-box {
+  width: 100%;
+  min-width: 0;
+  height: 54px;
+  padding: 0;
+  text-align: center;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  caret-color: var(--brand, #0c831f);
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: var(--text-h, #0f172a);
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.otp-box.has-value {
+  border-color: #86efac;
+  background-color: #f7fef9;
+}
+
+.otp-box:focus {
+  border-color: var(--brand, #0c831f);
+  box-shadow: 0 0 0 3px rgba(12, 131, 31, 0.15);
+}
+
+.otp-box:disabled {
+  background-color: #f1f5f9;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.otp-resend-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 6px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--text, #475569);
+}
+
+.otp-countdown {
+  font-weight: 700;
+  color: var(--brand, #0c831f);
+  font-variant-numeric: tabular-nums;
+}
+
+.otp-resend-btn {
+  min-height: 40px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--brand, #0c831f);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reg-back-step-btn {
+  min-height: 44px;
+  margin-top: 2px;
+  padding: 8px 12px;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--text, #475569);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* Stage 3: Account Created Success Card */
+.reg-success-card {
+  max-width: 440px;
+  text-align: center;
+  padding: clamp(30px, 5vw, 44px) clamp(20px, 4vw, 34px);
+}
+
+.success-badge-wrap {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.success-badge-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 999px;
+  background-color: #dcfce7;
+  color: var(--brand, #0c831f);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.confetti-dot {
+  position: absolute;
+  border-radius: 999px;
+}
+
+.dot-1 {
+  width: 8px;
+  height: 4px;
+  top: 12px;
+  left: 6px;
+  background-color: #22c55e;
+  transform: rotate(-28deg);
+}
+
+.dot-2 {
+  width: 8px;
+  height: 4px;
+  top: 14px;
+  right: 8px;
+  background-color: #3b82f6;
+  transform: rotate(32deg);
+}
+
+.dot-3 {
+  width: 7px;
+  height: 4px;
+  bottom: 16px;
+  left: 10px;
+  background-color: #f59e0b;
+  transform: rotate(25deg);
+}
+
+.dot-4 {
+  width: 7px;
+  height: 4px;
+  bottom: 14px;
+  right: 10px;
+  background-color: #16a34a;
+  transform: rotate(-24deg);
+}
+
+.reg-success-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.45rem, 2.6vw, 1.75rem);
+  font-weight: 800;
+  color: var(--text-h, #0f172a);
+}
+
+.reg-success-subtitle {
+  margin: 0 0 24px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--text, #475569);
+}
+
+.reg-home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Hover States (Pointer / Desktop Only) */
+@media (hover: hover) {
+  .reg-method-tab:hover:not(:disabled):not([aria-pressed="true"]) {
+    background-color: rgba(255, 255, 255, 0.65);
+    color: var(--text-h, #0f172a);
+  }
+
+  .terms-link:hover,
+  .otp-resend-btn:hover:not(:disabled) {
+    text-decoration: underline;
+  }
+
+  .reg-back-step-btn:hover:not(:disabled) {
+    background-color: #f8fafc;
+    border-color: var(--border-strong, #cbd5e1);
+    color: var(--text-h, #0f172a);
+  }
+}
+
+/* ==========================================================================
+   Tablet Portrait & Touch Devices (<= 768px / Android & iOS Coarse Pointer)
+   ========================================================================== */
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  .reg-card .login-field input {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .reg-method-tab {
+    min-height: 46px;
+  }
+
+  .terms-checkbox input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    min-height: 22px;
+  }
+
+  /* 16px+ prevents iOS Safari auto-zoom on digit focus */
+  .otp-box {
+    height: 50px;
+    font-size: max(16px, 1.1875rem);
+  }
+
+  .otp-resend-btn,
+  .reg-back-step-btn {
+    min-height: 44px;
+  }
+}
+
+/* ==========================================================================
+   Large Mobile (<= 540px)
+   ========================================================================== */
+@media (max-width: 540px) {
+  .reg-method-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .reg-method-tab {
+    font-size: 13.5px;
+    white-space: normal;
+  }
+}
+
+/* ==========================================================================
+   Small Mobile (<= 480px)
+   ========================================================================== */
+@media (max-width: 480px) {
+  .otp-grid {
+    gap: 6px;
+  }
+
+  .otp-box {
+    height: 48px;
+    font-size: 1.125rem;
+    border-radius: 10px;
+  }
+
+  .reg-success-card {
+    padding: 28px 18px;
+  }
+}
+
+/* ==========================================================================
+   Compact Mobile (<= 380px — iPhone SE & Narrow Android Phones)
+   ========================================================================== */
+@media (max-width: 380px) {
+  .otp-grid {
+    gap: 5px;
+  }
+
+  .otp-box {
+    height: 44px;
+    font-size: 1.0625rem;
+    border-radius: 9px;
+  }
+
+  .success-badge-wrap {
+    width: 84px;
+    height: 84px;
+    margin-bottom: 14px;
+  }
+
+  .success-badge-circle {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+/* ==========================================================================
+   Short Landscape Mobile (iOS / Android Horizontal Viewport)
+   ========================================================================== */
+@media (max-height: 540px) and (orientation: landscape) {
+  .reg-card .login-brand {
+    margin-bottom: 12px;
+  }
+
+  .reg-card .login-card-subtitle {
+    margin-bottom: 14px;
+  }
+
+  .reg-method-tabs {
+    margin-bottom: 14px;
+  }
+
+  .reg-success-card {
+    padding: 22px 24px;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Preference
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .reg-method-tab,
+  .strength-bar,
+  .otp-box,
+  .reg-back-step-btn {
+    transition: none;
+  }
+}

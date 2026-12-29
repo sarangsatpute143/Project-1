@@ -1,0 +1,228 @@
+/* ==========================================================================
+   Bottom Category Navigation (NavBottom.jsx)
+   Full Responsiveness: Desktop, Tablet & Mobile
+   ========================================================================== */
+.nav-categories,
+.nav-categories *,
+.nav-categories *::before,
+.nav-categories *::after {
+  box-sizing: border-box;
+  border: none;
+}
+
+.nav-categories {
+  width: 100%;
+  margin: 0 auto;
+  padding: 6px max(clamp(12px, 2.5vw, 32px), env(safe-area-inset-right)) 6px
+    max(clamp(12px, 2.5vw, 32px), env(safe-area-inset-left));
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(10px, 1vw, 14px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-inline: clamp(10px, 2.5vw, 32px);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  border: none;
+}
+
+.nav-categories::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-categories li {
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+
+.nav-categories li:first-child {
+  margin-left: auto;
+}
+
+.nav-categories li:last-child {
+  margin-right: auto;
+}
+
+.nav-cat-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px 10px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--hdr-body-text, #334155);
+  text-decoration: none;
+  transition: color 0.16s ease;
+}
+
+.nav-cat-label {
+  text-transform: capitalize;
+}
+
+.nav-cat-link:focus-visible {
+  outline: 2px solid var(--hdr-blue, #2563eb);
+  outline-offset: -1px;
+}
+
+.nav-cat-link::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 999px;
+  background-color: var(--hdr-accent, #0c831f);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.18s ease;
+}
+
+.nav-cat-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.nav-cat-icon--home-root {
+  background-color: #eff6ff;
+  color: #2563eb;
+}
+
+.nav-cat-icon--shop {
+  background-color: #fff7ed;
+  color: #ea580c;
+}
+
+.nav-cat-icon--groceries {
+  background-color: #ecfdf5;
+  color: #0c831f;
+}
+
+.nav-cat-icon--fashion {
+  background-color: #fdf2f8;
+  color: #db2777;
+}
+
+.nav-cat-icon--electronics {
+  background-color: #eef2ff;
+  color: #4f46e5;
+}
+
+.nav-cat-icon--home {
+  background-color: #fffbeb;
+  color: #d97706;
+}
+
+.nav-cat-icon--care {
+  background-color: #f0fdfa;
+  color: #0d9488;
+}
+
+@media (hover: hover) {
+  .nav-cat-link:hover {
+    background-color: #ffffff;
+    color: var(--hdr-accent, #0c831f);
+  }
+
+  .nav-cat-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  .nav-cat-link:hover .nav-cat-icon {
+    transform: translateY(-1px) scale(1.06);
+  }
+}
+
+.nav-cat-link:active {
+  background-color: #ffffff;
+}
+
+.nav-cat-link.is-active {
+  background-color: #ffffff;
+  color: var(--hdr-accent, #0c831f);
+  font-weight: 700;
+}
+
+.nav-cat-link.is-active::after {
+  transform: scaleX(1);
+}
+
+.nav-cat-link.is-active .nav-cat-icon {
+  background-color: var(--hdr-accent, #0c831f);
+  color: #ffffff;
+}
+
+/* Tablet Landscape & Portrait (<= 1024px) */
+@media (max-width: 1024px) {
+  .nav-categories {
+    padding: 6px 16px;
+    gap: 8px;
+  }
+
+  .nav-cat-link {
+    padding: 7px 10px 9px;
+    font-size: 14px;
+  }
+
+  .nav-cat-icon {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* Touch Devices (<= 900px / Android & iOS) */
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  .nav-categories {
+    padding: 6px max(14px, env(safe-area-inset-right)) 6px
+      max(14px, env(safe-area-inset-left));
+    gap: 8px;
+  }
+
+  .nav-cat-link {
+    min-height: 44px;
+  }
+}
+
+/* Mobile (<= 480px, down to 320px) */
+@media (max-width: 480px) {
+  .nav-categories {
+    padding: 6px max(24px, env(safe-area-inset-right)) 6px
+      max(10px, env(safe-area-inset-left));
+    gap: 6px;
+  }
+
+  .nav-cat-link {
+    min-height: 44px;
+    padding: 6px 9px 8px;
+    gap: 7px;
+    font-size: 13.5px;
+  }
+
+  .nav-cat-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-cat-link::after,
+  .nav-cat-icon {
+    transition: none;
+  }
+}

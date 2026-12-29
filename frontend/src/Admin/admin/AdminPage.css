@@ -1,0 +1,672 @@
+/* ==========================================================================
+   MarketHub Admin Dashboard — Core Layout, Sidebar, Header, Stats & Overview
+   ========================================================================== */
+
+.admin-page,
+.admin-page *,
+.admin-page *::before,
+.admin-page *::after {
+  box-sizing: border-box;
+}
+
+.admin-page {
+  --adm-bg: var(--bg, #f8fafc);
+  --adm-surface: var(--surface, #ffffff);
+  --adm-surface-muted: var(--surface-muted, #f1f5f9);
+  --adm-border: var(--border, #e2e8f0);
+  --adm-border-strong: var(--border-strong, #cbd5e1);
+  --adm-text: var(--text, #475569);
+  --adm-text-strong: var(--text-h, #0f172a);
+  --adm-muted: var(--muted, #64748b);
+  --adm-brand: var(--brand, #0c831f);
+  --adm-brand-hover: var(--brand-hover, #096918);
+  --adm-brand-soft: rgba(12, 131, 31, 0.1);
+  --adm-accent: var(--accent, #2563eb);
+  --adm-accent-soft: var(--accent-soft, rgba(37, 99, 235, 0.1));
+  --adm-danger: var(--danger, #ef4444);
+  --adm-danger-soft: rgba(239, 68, 68, 0.1);
+  --adm-radius: var(--radius-lg, 14px);
+  --adm-radius-md: var(--radius-md, 10px);
+  --adm-shadow-sm:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 1px 3px rgba(15, 23, 42, 0.06);
+  --adm-shadow-md:
+    0 12px 28px -8px rgba(15, 23, 42, 0.12),
+    0 4px 10px -4px rgba(15, 23, 42, 0.06);
+
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: clamp(16px, 2.5vw, 28px)
+    max(clamp(14px, 2.5vw, 32px), env(safe-area-inset-right))
+    max(48px, env(safe-area-inset-bottom))
+    max(clamp(14px, 2.5vw, 32px), env(safe-area-inset-left));
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: clamp(18px, 2.5vw, 28px);
+  align-items: start;
+  flex: 1;
+}
+
+.admin-page button,
+.admin-page a,
+.admin-page select {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.admin-page :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--adm-accent);
+  outline-offset: 2px;
+}
+
+/* Sidebar Navigation */
+.admin-page > aside {
+  position: sticky;
+  top: 146px;
+  background-color: var(--adm-surface);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius);
+  padding: 18px;
+  box-shadow: var(--adm-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.admin-page > aside > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--adm-border);
+}
+
+.admin-page > aside > div > span:first-child {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--adm-brand), #16a34a);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px -4px rgba(12, 131, 31, 0.45);
+}
+
+.admin-page > aside > div > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.admin-page > aside > div > div > span:first-child {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--adm-text-strong);
+  line-height: 1.2;
+}
+
+.admin-page > aside > div > div > span:last-child {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--adm-muted);
+}
+
+.admin-page > aside > nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-page > aside > nav > button {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--adm-radius-md);
+  background-color: transparent;
+  color: var(--adm-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.admin-page > aside > nav > button:hover {
+  background-color: var(--adm-surface-muted);
+  color: var(--adm-text-strong);
+}
+
+.admin-page > aside > nav > button[aria-current="page"] {
+  background-color: var(--adm-brand-soft);
+  border-color: rgba(12, 131, 31, 0.22);
+  color: var(--adm-brand);
+}
+
+.admin-page > aside > nav > button > span:last-child:not(:nth-child(2)) {
+  margin-left: auto;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background-color: var(--adm-surface-muted);
+  color: var(--adm-text-strong);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-page > aside > nav > button[aria-current="page"] > span:last-child:not(:nth-child(2)) {
+  background-color: var(--adm-brand);
+  color: #ffffff;
+}
+
+/* Main Content & Header */
+.admin-content {
+  min-width: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.admin-content > header {
+  background-color: var(--adm-surface);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius);
+  padding: clamp(18px, 2.5vw, 24px);
+  box-shadow: var(--adm-shadow-sm);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 0;
+}
+
+.admin-content > header > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.admin-content > header > div > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  margin-bottom: 8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background-color: var(--adm-surface-muted);
+  color: var(--adm-text-strong);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.admin-content > header > div > a:hover {
+  background-color: var(--adm-border);
+}
+
+.admin-content > header > div > p:first-of-type {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--adm-brand);
+  margin: 0;
+}
+
+.admin-content > header > div > h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--adm-text-strong);
+}
+
+.admin-content > header > div > p:last-of-type {
+  font-size: 14px;
+  color: var(--adm-muted);
+  margin: 0;
+}
+
+.admin-content > header > button {
+  min-height: 42px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: var(--adm-radius-md);
+  background-color: var(--adm-brand);
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px -6px rgba(12, 131, 31, 0.55);
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.admin-content > header > button:hover {
+  background-color: var(--adm-brand-hover);
+  transform: translateY(-1px);
+}
+
+/* Buttons & Shared Utilities */
+.admin-page .primary-button {
+  min-height: 40px;
+  padding: 9px 16px;
+  border: none;
+  border-radius: var(--adm-radius-md);
+  background-color: var(--adm-brand);
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.admin-page .primary-button:hover:not(:disabled) {
+  background-color: var(--adm-brand-hover);
+  transform: translateY(-1px);
+}
+
+.admin-page .secondary-button {
+  min-height: 40px;
+  padding: 9px 16px;
+  border: 1px solid var(--adm-border-strong);
+  border-radius: var(--adm-radius-md);
+  background-color: var(--adm-surface);
+  color: var(--adm-text-strong);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.admin-page .secondary-button:hover:not(:disabled) {
+  background-color: var(--adm-surface-muted);
+  border-color: var(--adm-muted);
+}
+
+.admin-page .danger-button {
+  min-height: 40px;
+  padding: 9px 16px;
+  border: none;
+  border-radius: var(--adm-radius-md);
+  background-color: var(--adm-danger);
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.admin-page .danger-button:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.admin-page .text-button {
+  min-height: 36px;
+  padding: 7px 13px;
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-md);
+  background-color: var(--adm-surface);
+  color: var(--adm-accent);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.admin-page .text-button:hover:not(:disabled) {
+  background-color: var(--adm-accent-soft);
+  border-color: rgba(37, 99, 235, 0.35);
+}
+
+.admin-page button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.admin-page .table-message {
+  padding: 14px 16px;
+  border-radius: var(--adm-radius-md);
+  background-color: var(--adm-surface-muted);
+  color: var(--adm-text);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.admin-page .table-message[role="alert"] {
+  border: 1px solid #fecaca;
+  background-color: #fef2f2;
+  color: #b91c1c;
+  text-align: left;
+}
+
+/* Stats KPI Cards & Skeletons */
+.admin-content > section:not(.admin-panel) {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.admin-content > section:not(.admin-panel) > article {
+  background-color: var(--adm-surface);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius);
+  padding: 18px 20px;
+  box-shadow: var(--adm-shadow-sm);
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  column-gap: 14px;
+  row-gap: 2px;
+  align-items: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.admin-content > section:not(.admin-panel) > article:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--adm-shadow-md);
+}
+
+.admin-content > section:not(.admin-panel) > article > div {
+  grid-row: 1 / 4;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--adm-brand-soft);
+  color: var(--adm-brand);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: start;
+}
+
+.admin-content > section:not(.admin-panel) > article:nth-child(2) > div {
+  background-color: var(--adm-accent-soft);
+  color: var(--adm-accent);
+}
+
+.admin-content > section:not(.admin-panel) > article:nth-child(3) > div {
+  background-color: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+}
+
+.admin-content > section:not(.admin-panel) > article > p {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--adm-muted);
+  margin: 0;
+}
+
+.admin-content > section:not(.admin-panel) > article > h3 {
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--adm-text-strong);
+  letter-spacing: -0.02em;
+  margin: 2px 0;
+}
+
+.admin-content > section:not(.admin-panel) > article > small {
+  font-size: 12px;
+  color: var(--adm-muted);
+}
+
+@keyframes adm-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.stat-skeleton {
+  display: inline-block;
+  width: 86px;
+  height: 26px;
+  margin: 4px 0;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: adm-shimmer 1.2s ease-in-out infinite;
+}
+
+/* Overview Tab */
+.dashboard-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.overview-products,
+.overview-checklist,
+.admin-panel {
+  background-color: var(--adm-surface);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius);
+  padding: clamp(18px, 2.4vw, 24px);
+  box-shadow: var(--adm-shadow-sm);
+  margin: 0;
+}
+
+.overview-products {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+}
+
+.overview-products > div:first-child h2 {
+  margin: 0 0 4px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--adm-text-strong);
+}
+
+.overview-products > div:first-child p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--adm-muted);
+}
+
+.overview-products > button {
+  min-height: 36px;
+  padding: 7px 14px;
+  border: 1px solid var(--adm-border);
+  border-radius: 999px;
+  background-color: var(--adm-surface);
+  color: var(--adm-text-strong);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.overview-products > button:hover {
+  background-color: var(--adm-surface-muted);
+  border-color: var(--adm-border-strong);
+}
+
+.overview-products > div:last-child {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.overview-products > div:last-child:not(:has(> button)) {
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  border: 1px dashed var(--adm-border-strong);
+  border-radius: var(--adm-radius-md);
+  color: var(--adm-muted);
+  text-align: center;
+}
+
+.overview-products > div:last-child > button {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-md);
+  background-color: var(--adm-surface);
+  color: var(--adm-text-strong);
+  font: inherit;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.overview-products > div:last-child > button:hover {
+  background-color: var(--adm-bg);
+  border-color: var(--adm-border-strong);
+  transform: translateY(-1px);
+}
+
+.overview-products > div:last-child > button > img,
+.overview-products > div:last-child > button > span:first-child {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  object-fit: cover;
+  background-color: var(--adm-surface-muted);
+  color: var(--adm-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.overview-products > div:last-child > button > span:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.overview-products > div:last-child > button > span:nth-child(2) strong {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--adm-text-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.overview-products > div:last-child > button > span:nth-child(2) small {
+  font-size: 12.5px;
+  color: var(--adm-muted);
+}
+
+.overview-products > div:last-child > button > strong {
+  font-size: 14.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--adm-text-strong);
+  white-space: nowrap;
+}
+
+.overview-products > div:last-child > button > small {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--adm-surface-muted);
+  color: var(--adm-text);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.overview-checklist {
+  background: linear-gradient(135deg, #f0fdf4, #eff6ff);
+  border-color: #bbf7d0;
+  border-left: 4px solid var(--adm-brand);
+}
+
+.overview-checklist h2 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--adm-text-strong);
+}
+
+.overview-checklist p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--adm-text);
+}
+
+.admin-footer {
+  margin-top: 6px;
+  padding: 14px 4px 0;
+  border-top: 1px solid var(--adm-border);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--adm-muted);
+  text-align: center;
+}

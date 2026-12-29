@@ -1,0 +1,139 @@
+/* ==========================================================================
+   MarketHub Admin — Tablet, Android & iOS Mobile Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .admin-page {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-page > aside {
+    position: static;
+    gap: 14px;
+  }
+
+  .admin-page > aside > div {
+    padding-bottom: 12px;
+  }
+
+  .admin-page > aside > nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .admin-page > aside > nav > button {
+    width: auto;
+    flex: 1 1 140px;
+    justify-content: center;
+  }
+
+  .admin-page > aside > nav > button > span:last-child:not(:nth-child(2)) {
+    margin-left: 4px;
+  }
+}
+
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  /* 16px+ prevents iOS Safari auto-zoom on form input focus */
+  .admin-page :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea),
+  .product-editor :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea),
+  .refund-note-label input {
+    font-size: 16px !important;
+    min-height: 46px;
+  }
+
+  .admin-page :is(.primary-button, .secondary-button, .danger-button, .text-button),
+  .admin-page :is(.subtab-btn, .subtab-active),
+  .status-select {
+    min-height: 44px;
+  }
+
+  .table-actions button,
+  .editor-header > button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .image-preview-item button {
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-content > section:not(.admin-panel) {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-products {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-products > button {
+    justify-self: start;
+  }
+
+  .overview-products > div:last-child > button {
+    grid-template-columns: 44px minmax(0, 1fr);
+    row-gap: 8px;
+  }
+
+  .overview-products > div:last-child > button > strong,
+  .overview-products > div:last-child > button > small {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .form-row,
+  .form-row-three,
+  .detail-grid,
+  .two-col-grid,
+  .mini-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .revenue-bar-row {
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+
+  .revenue-value {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+}
+
+@media (max-width: 520px) {
+  .admin-page {
+    padding: 12px max(10px, env(safe-area-inset-right))
+      max(28px, env(safe-area-inset-bottom))
+      max(10px, env(safe-area-inset-left));
+  }
+
+  .admin-content > header > button,
+  .filter-bar select,
+  .compact-search,
+  .editor-actions button,
+  .pagination-bar .toolbar-actions {
+    width: 100%;
+  }
+
+  .editor-actions {
+    flex-direction: column-reverse;
+  }
+
+  .pagination-bar .toolbar-actions button {
+    flex: 1;
+  }
+}
+
+@media (max-height: 560px) {
+  .admin-page > aside {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-page * {
+    transition: none !important;
+  }
+}
