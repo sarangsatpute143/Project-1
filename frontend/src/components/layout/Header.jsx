@@ -26,7 +26,7 @@ export default function Header() {
             <ShoppingCart size={20} strokeWidth={2.4} />
           </span>
           <span className="header-brand-text">
-            Market<span>Sarang</span>
+            Market<span>Hub</span>
           </span>
         </Link>
 
